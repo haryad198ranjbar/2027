@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#400D19">
+  <meta name="description" content="A little something waiting for you.">
+  <!-- Edit og:image to the full public HTTPS URL after deployment for reliable share previews. -->
+  <meta property="og:title" content="A little something waiting for you">
+  <meta property="og:description" content="A private New Year greeting.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/share-cover.jpg">
+  <title>A little something · New Year 2027</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/countdown.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/video.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<audio
+    id="background-music"
+    src="assets/music/background.mp3"
+    loop
+    preload="none">
+</audio>
+<body class="is-locked">
+  <!-- The particle field is decorative and never intercepts input. -->
+  <div id="particles" class="particles" aria-hidden="true"></div>
+
+  <!-- SCENE 1: Before midnight. -->
+  <section id="countdown-screen" class="countdown-screen" aria-labelledby="countdown-title">
+    <div class="countdown-inner">
+      <div class="clock-ornament" aria-hidden="true"><span>✦</span></div>
+      <p class="eyebrow" data-i18n="midnight">Until midnight</p>
+      <h1 id="countdown-title" class="countdown-year" data-year>2027</h1>
+      <p class="countdown-script" data-i18n="countdown">New Year Countdown</p>
+
+      <div id="timer" class="timer" role="timer" aria-label="Time remaining" dir="ltr">
+        <div class="time-unit"><span id="days" class="time-value">--</span><span data-i18n="days" class="time-label">Days</span></div>
+        <div class="time-unit"><span id="hours" class="time-value">--</span><span data-i18n="hours" class="time-label">Hours</span></div>
+        <div class="time-unit"><span id="minutes" class="time-value">--</span><span data-i18n="minutes" class="time-label">Minutes</span></div>
+        <div class="time-unit"><span id="seconds" class="time-value">--</span><span data-i18n="seconds" class="time-label">Seconds</span></div>
+      </div>
+      <p class="countdown-note" data-i18n="countdownNote">Something special is waiting for you.</p>
+      <p id="unlock-date" class="unlock-date"></p>
+    </div>
+    <div class="countdown-footer" aria-hidden="true"><span></span> ✦ <span></span></div>
+  </section>
+
+  <!-- SCENE 2 onward: Hidden until the specified date. -->
+  <main id="experience" hidden>
+    <section class="welcome scene" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-content">
+        <p class="eyebrow" data-i18n="firstNight">The first night of</p>
+        <p class="welcome-year" data-year>2027</p>
+        <h1 id="welcome-title" data-i18n="happyNewYear">Happy New Year</h1>
+        <a class="outline-button" href="#letter" data-i18n="openLetter">Open the letter <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="celebration" id="celebration" aria-hidden="true"></div>
+    </section>
+
+    <!-- SCENE 3: An interactive folded envelope and editable letter. -->
+    <section id="letter" class="letter-section scene" aria-labelledby="letter-heading">
+      <div class="section-shell">
+        <div class="letter-intro reveal">
+          <p class="eyebrow" data-i18n="justForYou">Just for you</p>
+          <h2 id="letter-heading" data-content="letter-heading" dir="auto">A letter for you</h2>
+        </div>
+
+        <div id="envelope-stage" class="envelope-stage reveal">
+          <div class="envelope-shadow"></div>
+          <div class="envelope" aria-hidden="true">
+            <div class="envelope-back"></div>
+            <div class="envelope-insert"><span>✦</span><span data-year>2027</span></div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+          </div>
+          <button id="open-envelope" class="seal-button" type="button" aria-label="Open your letter" aria-controls="letter-paper" aria-expanded="false">
+            <span class="wax-seal" aria-hidden="true">✦</span>
+            <span class="seal-label" data-i18n="tapSeal">Tap to open</span>
+          </button>
+        </div>
+
+        <article id="letter-paper" class="letter-paper" tabindex="-1" hidden>
+          <div class="paper-header"><span aria-hidden="true">✦</span><span data-year>2027</span></div>
+          <div id="letter-text" class="letter-text"></div>
+          <p id="letter-signature" class="letter-signature" dir="auto" hidden></p>
+          <div class="paper-footer" aria-hidden="true">— ✦ —</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Personal photographs. Every item comes from config.js. -->
+    <section id="memories" class="memory-section scene" aria-labelledby="memories-heading">
+      <div class="section-shell">
+        <header class="section-heading reveal">
+          <p class="eyebrow" data-i18n="keepClose">Moments to keep close</p>
+          <h2 id="memories-heading" data-i18n="memories">Memories</h2>
+        </header>
+        <div id="memory-gallery" class="memory-gallery"></div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: Native local video. Playback starts only from a user click. -->
+    <section id="film" class="film-section scene" aria-labelledby="film-heading">
+      <div class="section-shell">
+        <header class="section-heading reveal">
+          <p class="eyebrow" data-i18n="onFilm">A memory in motion</p>
+          <h2 id="film-heading" data-content="video-title" dir="auto">A moment to remember</h2>
+        </header>
+        <figure class="film-frame reveal">
+          <div class="film-perforations" aria-hidden="true"></div>
+          <div class="video-stage" id="video-stage">
+            <button type="button" id="play-video" class="video-cover" aria-label="Play video">
+              <img id="video-poster" alt="" decoding="async" loading="lazy">
+              <span class="play-button" aria-hidden="true"><span></span></span>
+              <span class="video-label" data-i18n="playVideo">Play video</span>
+            </button>
+            <video id="memory-video" controls playsinline preload="none" hidden></video>
+            <p id="video-error" class="video-error" role="status" hidden></p>
+          </div>
+          <div class="film-perforations" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SCENE 6: A quiet ending. -->
+    <section id="ending" class="ending scene" aria-labelledby="closing-title">
+      <div class="ending-inner reveal">
+        <div class="ending-star" aria-hidden="true">✦</div>
+        <p class="eyebrow" data-i18n="newBeginning">A new beginning</p>
+        <h2 id="closing-title" class="ending-year" data-year>2027</h2>
+        <div id="closing-text" class="closing-text"></div>
+        <button type="button" class="outline-button" id="replay" data-i18n="experienceAgain">Read again</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native lightbox dialog: keyboard focus, Escape and mobile support. -->
+  <dialog id="lightbox" class="lightbox" aria-label="Photograph viewer">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">×</button>
+      <button id="lightbox-prev" class="photo-arrow prev" type="button" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-image" alt="">
+        <figcaption id="lightbox-caption" dir="auto"></figcaption>
+      </figure>
+      <button id="lightbox-next" class="photo-arrow next" type="button" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">Please enable JavaScript to open this greeting.</p></noscript>
+</body>
+</html>
