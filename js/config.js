@@ -31,17 +31,17 @@ window.GREETING_CONFIG = {
   // alt describes the image for screen readers.
   memories: [
     {
-      image: "assets/images/memory-1.png",
+      image: "assets/images/memory-1.PNG",
       caption: "",
       alt: "Photo placeholder — replace with your own photograph."
     },
     {
-      image: "assets/images/memory-2.png",
+      image: "assets/images/memory-2.PNG",
       caption: "",
       alt: "Photo placeholder — replace with your own photograph."
     },
     {
-      image: "assets/images/memory-3.png",
+      image: "assets/images/memory-3.PNG",
       caption: "",
       alt: "Photo placeholder — replace with your own photograph."
     }
@@ -50,7 +50,7 @@ window.GREETING_CONFIG = {
   // 4. A personal video. Use an MP4 with H.264 video and AAC audio for
   // the best mobile compatibility. The bundled demo is intentionally silent.
   video: {
-    source: "assets/videos/demo.mp4",
+    source: "assets/videos/demo.MP4",
     poster: "assets/images/video-poster.jpg",
     title: "A moment to remember"
   },
