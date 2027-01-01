@@ -9,7 +9,7 @@ window.GREETING_CONFIG = {
   year: 2027,
   language: "en", // "en" = English; "ckb" = Kurdish Sorani
   unlockAt: "2027-01-01T00:00:00+03:00", // Midnight, Erbil/Baghdad (UTC+3).
-  previewMode: false, // Set true ONLY while editing; restore false before publishing.
+  previewMode: true, // Set true ONLY while editing; restore false before publishing.
 
   // 2. Personal letter — write your own paragraphs here.
   letter: {
